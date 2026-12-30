@@ -95,38 +95,38 @@ const CertificatesSection = () => {
     <section
       id="certificates"
       ref={ref}
-      className="py-32 bg-background relative overflow-hidden border-t border-white/5"
+      className="py-16 sm:py-24 lg:py-32 bg-background relative overflow-hidden border-t border-white/5"
     >
       {/* Dynamic neon grids */}
-      <div className="absolute top-1/4 right-0 w-[450px] h-[450px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute bottom-1/4 left-0 w-[450px] h-[450px] bg-indigo-500/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: "7s" }} />
+      <div className="absolute top-1/4 right-0 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" />
+      <div className="absolute bottom-1/4 left-0 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-indigo-500/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" style={{ animationDuration: "7s" }} />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl">
         <div className="max-w-6xl mx-auto">
           
           {/* Header */}
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 sm:mb-24">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
             >
               <Award className="w-3.5 h-3.5" />
               Certificates & Courses
             </motion.div>
             
-            <h2 className="text-5xl md:text-6xl font-display font-black mb-6 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 sm:mb-6 tracking-tight">
               Certificates & <span className="gradient-text">Courses</span>
             </h2>
             
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
               Certificates and training courses I have completed in web development and cybersecurity.
             </p>
           </div>
 
           {/* Primary Cards Grid */}
-          <div className="grid md:grid-cols-3 gap-8 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-8 mb-10 sm:mb-16">
             {primaryCertificates.map((cert, index) => {
               const Logo = cert.logo as React.ComponentType;
               return (
@@ -135,29 +135,30 @@ const CertificatesSection = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.7, delay: index * 0.15 }}
+                  className="min-w-0"
                 >
-                  <Card className="group relative h-full flex flex-col justify-between overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 rounded-[2.5rem] p-8 hover:border-accent/40 hover:scale-[1.02] transition-all duration-500 shadow-soft">
+                  <Card className="group relative h-full flex flex-col justify-between overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 hover:border-accent/40 hover:scale-[1.02] transition-all duration-500 shadow-soft">
                     {/* Glowing card aura */}
                     <div className="absolute -right-8 -top-8 w-24 h-24 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/10 transition-colors duration-500" />
                     
-                    <div className="space-y-6 text-left">
+                    <div className="space-y-5 sm:space-y-6 text-left">
                       {/* Logo and meta */}
-                      <div className="flex justify-between items-start">
-                        <div className="w-14 h-14 rounded-2xl bg-primary/5 border border-border flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
+                      <div className="flex flex-wrap justify-between items-start gap-3">
+                        <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-primary/5 border border-border flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300 shrink-0">
                           <Logo />
                         </div>
-                        <Badge variant="outline" className="border-border text-[9px] uppercase tracking-wider text-muted-foreground font-black px-2 py-0.5 rounded-full">
+                        <Badge variant="outline" className="border-border text-[9px] uppercase tracking-wider text-muted-foreground font-black px-2.5 py-0.5 rounded-full shrink-0">
                           {cert.issuer} • {cert.date}
                         </Badge>
                       </div>
 
                       {/* Title block */}
                       <div className="space-y-2">
-                        <h3 className="text-xl font-display font-black leading-tight group-hover:text-accent transition-colors text-foreground">
+                        <h3 className="text-lg sm:text-xl font-display font-black leading-tight group-hover:text-accent transition-colors text-foreground">
                           {cert.title}
                         </h3>
                         {cert.id && (
-                          <p className="text-[9px] text-muted-foreground tracking-widest font-mono font-black uppercase">
+                          <p className="text-[9px] text-muted-foreground tracking-widest font-mono font-black uppercase break-all">
                             Verify ID: {cert.id}
                           </p>
                         )}
@@ -186,11 +187,11 @@ const CertificatesSection = () => {
                     </div>
 
                     {/* Action Verify CTA */}
-                    <div className="pt-8">
+                    <div className="pt-6 sm:pt-8">
                       <Button
                         variant="outline"
                         size="md"
-                        className="w-full rounded-xl py-5.5 border-white/10 hover:border-accent hover:text-accent bg-transparent text-xs font-bold uppercase tracking-wider group/btn"
+                        className="w-full rounded-xl h-11 border-white/10 hover:border-accent hover:text-accent bg-transparent text-xs font-bold uppercase tracking-wider group/btn"
                         asChild
                       >
                         <a href={cert.verifyLink} target="_blank" rel="noopener noreferrer">
@@ -211,11 +212,11 @@ const CertificatesSection = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="p-8 bg-card/30 backdrop-blur-xl border border-white/5 rounded-[2.5rem] flex flex-col md:flex-row items-center justify-between gap-6"
+            className="p-5 sm:p-8 bg-card/30 backdrop-blur-xl border border-white/5 rounded-3xl sm:rounded-[2.5rem] flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6"
           >
             <div className="flex items-center gap-3.5 text-left shrink-0">
-              <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 flex items-center justify-center">
-                <FileCheck className="w-6 h-6" />
+              <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-indigo-400 flex items-center justify-center shrink-0">
+                <FileCheck className="w-5 h-5 sm:w-6 sm:h-6" />
               </div>
               <div>
                 <h4 className="text-sm font-black text-foreground uppercase tracking-wider font-sans leading-none">Additional Certifications</h4>
@@ -223,14 +224,14 @@ const CertificatesSection = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center justify-start md:justify-center gap-2.5 sm:gap-3 w-full md:w-auto">
               {secondaryCertificates.map((sec, secIdx) => (
                 <div 
                   key={secIdx}
-                  className="px-4.5 py-2.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/30 transition-colors flex items-center gap-2"
+                  className="w-full sm:w-auto px-3.5 sm:px-4 py-2.5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-accent/30 transition-colors flex items-center gap-2"
                 >
-                  <Zap className="w-3.5 h-3.5 text-accent" />
-                  <div className="text-left font-sans text-xs">
+                  <Zap className="w-3.5 h-3.5 text-accent shrink-0" />
+                  <div className="text-left font-sans text-xs leading-snug">
                     <span className="font-bold text-foreground/90">{sec.title}</span>
                     <span className="text-muted-foreground font-medium text-[10px] uppercase ml-1.5">({sec.issuer}, {sec.year})</span>
                   </div>

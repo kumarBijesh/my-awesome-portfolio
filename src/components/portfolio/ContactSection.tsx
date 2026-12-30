@@ -123,48 +123,48 @@ const ContactSection = () => {
     <section 
       id="contact" 
       ref={ref} 
-      className="py-32 relative overflow-hidden bg-muted/10 border-t border-white/5"
+      className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-muted/10 border-t border-white/5"
     >
-      <div className="absolute bottom-0 right-0 w-[550px] h-[550px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute top-0 left-0 w-[550px] h-[550px] bg-primary/4 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute bottom-0 right-0 w-[350px] sm:w-[550px] h-[350px] sm:h-[550px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-0 left-0 w-[350px] sm:w-[550px] h-[350px] sm:h-[550px] bg-primary/4 rounded-full blur-[130px] pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           
           {/* Header */}
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 sm:mb-24">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
             >
               <Lock className="w-3.5 h-3.5" />
               Get In Touch
             </motion.div>
             
-            <h2 className="text-5xl md:text-6xl font-display font-black mb-6 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 sm:mb-6 tracking-tight">
               Let's <span className="gradient-text">Connect</span>
             </h2>
             
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
               Feel free to reach out if you have a job opportunity, project idea, or question.
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
             
             {/* Left Column: Glassmorphic Email Form (7 cols) */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="lg:col-span-7 bg-card/60 backdrop-blur-xl border border-border/80 rounded-[2.5rem] p-8 md:p-12 shadow-soft hover:border-accent/40 transition-all duration-500 flex flex-col justify-between text-left"
+              className="lg:col-span-7 bg-card/60 backdrop-blur-xl border border-border/80 rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-8 md:p-12 shadow-soft hover:border-accent/40 transition-all duration-500 flex flex-col justify-between text-left min-w-0"
             >
-              <div className="space-y-8">
+              <div className="space-y-6 sm:space-y-8">
                 <div className="space-y-2">
                   <span className="text-[10px] uppercase tracking-[0.25em] text-accent font-black">Send a Message</span>
-                  <h3 className="text-3xl font-display font-black leading-none text-foreground">
+                  <h3 className="text-2xl sm:text-3xl font-display font-black leading-tight text-foreground">
                     Open to Full-Time Opportunities
                   </h3>
                 </div>
@@ -259,14 +259,14 @@ const ContactSection = () => {
             </motion.div>
 
             {/* Right Column: Contact info & Academics (5 cols) */}
-            <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-5 flex flex-col justify-between gap-6 sm:gap-8 min-w-0">
               
               {/* Contact Info Cards */}
               <motion.div
                 initial={{ opacity: 0, x: 30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.2 }}
-                className="space-y-4"
+                className="space-y-3 sm:space-y-4"
               >
                 {contactInfo.map((info, idx) => {
                   const Icon = info.icon;
@@ -274,14 +274,14 @@ const ContactSection = () => {
                     <a
                       key={idx}
                       href={info.href}
-                      className="group flex items-center gap-5 p-5 bg-card/60 backdrop-blur-xl border border-border/80 hover:border-accent/40 rounded-2xl transition-all duration-300 shadow-soft text-left"
+                      className="group flex items-center gap-3.5 sm:gap-5 p-4 sm:p-5 bg-card/60 backdrop-blur-xl border border-border/80 hover:border-accent/40 rounded-2xl transition-all duration-300 shadow-soft text-left"
                     >
-                      <div className="w-12 h-12 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-soft">
-                        <Icon className="w-5.5 h-5.5" />
+                      <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-accent text-accent-foreground flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-soft">
+                        <Icon className="w-5 h-5" />
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-black leading-tight">{info.label}</p>
-                        <p className="font-semibold text-base text-foreground group-hover:text-accent transition-colors mt-0.5">{info.value}</p>
+                        <p className="font-semibold text-sm sm:text-base text-foreground group-hover:text-accent transition-colors mt-0.5 break-all">{info.value}</p>
                       </div>
                     </a>
                   );
@@ -293,19 +293,19 @@ const ContactSection = () => {
                 initial={{ opacity: 0, x: 30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.3 }}
-                className="bg-card/60 backdrop-blur-xl border border-border/80 p-8 rounded-[2.5rem] flex-1 flex flex-col justify-between shadow-soft hover:border-accent/40 transition-all duration-500 text-left"
+                className="bg-card/60 backdrop-blur-xl border border-border/80 p-5 sm:p-8 rounded-3xl sm:rounded-[2.5rem] flex-1 flex flex-col justify-between shadow-soft hover:border-accent/40 transition-all duration-500 text-left min-w-0"
               >
-                <div className="space-y-6">
-                  <h3 className="text-2xl font-display font-black flex items-center gap-3 text-foreground">
+                <div className="space-y-5 sm:space-y-6">
+                  <h3 className="text-xl sm:text-2xl font-display font-black flex items-center gap-3 text-foreground">
                     <span className="w-1.5 h-6 bg-accent rounded-full shadow-glow-sm" />
                     Education
                   </h3>
                   
-                  <div className="grid sm:grid-cols-2 gap-y-5 gap-x-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-4 sm:gap-y-5 gap-x-6">
                     {educationDetails.map((detail, idx) => (
-                      <div key={idx} className={detail.label === "University Address" ? "sm:col-span-2" : ""}>
+                      <div key={idx} className={detail.label === "Address" ? "sm:col-span-2" : ""}>
                         <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-black leading-none">{detail.label}</p>
-                        <p className="text-sm font-semibold text-foreground leading-tight mt-1">{detail.value}</p>
+                        <p className="text-sm font-semibold text-foreground leading-snug mt-1">{detail.value}</p>
                       </div>
                     ))}
                   </div>

@@ -103,32 +103,32 @@ const GitHubActivityGrid = () => {
   };
 
   return (
-    <Card className="group relative overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 p-6 rounded-[2.5rem] shadow-soft hover:border-accent/40 transition-all duration-500">
+    <Card className="group relative overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 p-5 sm:p-6 rounded-3xl sm:rounded-[2.5rem] shadow-soft hover:border-accent/40 transition-all duration-500 w-full min-w-0">
       <div className="absolute -right-8 -top-8 w-24 h-24 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/10 transition-colors" />
       
       <div className="space-y-5 text-left">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-500 flex items-center justify-center">
+        <div className="flex justify-between items-center gap-2">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/25 text-emerald-500 flex items-center justify-center shrink-0">
               <GitBranch className="w-5 h-5" />
             </div>
-            <div>
+            <div className="min-w-0">
               <h4 className="text-sm font-black text-foreground uppercase tracking-wider font-sans leading-none">GitHub Activity</h4>
-              <p className="text-[10px] text-muted-foreground font-sans mt-0.5 leading-none">github.com/kumarBijesh</p>
+              <p className="text-[10px] text-muted-foreground font-sans mt-0.5 leading-none truncate">github.com/kumarBijesh</p>
             </div>
           </div>
-          <span className="text-[10px] font-black uppercase text-accent tracking-widest px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20">
+          <span className="text-[10px] font-black uppercase text-accent tracking-widest px-2.5 py-0.5 rounded-full bg-accent/10 border border-accent/20 shrink-0">
             Active
           </span>
         </div>
 
         {/* Contribution grid mapping */}
-        <div className="py-2.5 flex items-center justify-center">
-          <div className="grid grid-flow-col grid-rows-7 gap-[3.5px]">
+        <div className="py-2 flex items-center justify-center overflow-x-auto">
+          <div className="grid grid-flow-col grid-rows-7 gap-[3px] sm:gap-[3.5px]">
             {gridData.map((level, i) => (
               <div
                 key={i}
-                className={`w-[10px] h-[10px] rounded-[2px] border ${getCellColor(level)} transition-all duration-300 hover:scale-125`}
+                className={`w-[9px] h-[9px] sm:w-[10px] sm:h-[10px] rounded-[2px] border ${getCellColor(level)} transition-all duration-300 hover:scale-125`}
                 title={`${level === 0 ? "No" : level * 2 + 1} commits on this day`}
               />
             ))}
@@ -180,22 +180,22 @@ const CurrentlyWorkingTerminal = () => {
   }, []);
 
   return (
-    <Card className="group relative overflow-hidden bg-card/75 backdrop-blur-xl border border-border/80 rounded-[2.5rem] shadow-soft hover:border-accent/40 transition-all duration-500">
+    <Card className="group relative overflow-hidden bg-card/75 backdrop-blur-xl border border-border/80 rounded-3xl sm:rounded-[2.5rem] shadow-soft hover:border-accent/40 transition-all duration-500 w-full min-w-0">
       {/* Top window headers */}
-      <div className="h-8 bg-primary/5 border-b border-border flex items-center justify-between px-5">
-        <div className="flex gap-1.5 items-center">
+      <div className="h-8 bg-primary/5 border-b border-border flex items-center justify-between px-4 sm:px-5">
+        <div className="flex gap-1.5 items-center shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
         </div>
-        <div className="text-[8.5px] text-muted-foreground tracking-wider font-mono uppercase font-bold">
+        <div className="text-[8.5px] text-muted-foreground tracking-wider font-mono uppercase font-bold truncate">
           working-directory - zsh
         </div>
-        <div className="w-8" />
+        <div className="w-6 sm:w-8 shrink-0" />
       </div>
 
       {/* Terminal shell body */}
-      <div className="p-6.5 font-mono text-[11px] sm:text-xs text-foreground space-y-4 text-left leading-relaxed select-none">
+      <div className="p-5 sm:p-6 font-mono text-[11px] sm:text-xs text-foreground space-y-4 text-left leading-relaxed select-none overflow-x-auto">
         <div>
           <span className="text-accent font-bold">bijesh@kumar:~$</span> <span className="text-foreground font-bold">cat working-on.md</span>
         </div>
@@ -235,47 +235,47 @@ const ExperienceSection = () => {
     <section 
       id="experience" 
       ref={ref} 
-      className="py-32 relative overflow-hidden bg-muted/15 border-t border-white/5"
+      className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-muted/15 border-t border-white/5"
     >
       {/* Visual glowing point */}
-      <div className="absolute top-1/4 left-1/4 w-[450px] h-[450px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-indigo-500/4 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse" />
+      <div className="absolute top-1/4 left-1/4 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10 animate-pulse" />
+      <div className="absolute bottom-1/4 right-1/4 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-indigo-500/4 rounded-full blur-[120px] pointer-events-none -z-10 animate-pulse" />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-7xl">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10 w-full max-w-7xl">
         <div className="max-w-6xl mx-auto">
           
           {/* Header */}
-          <div className="text-center mb-24">
+          <div className="text-center mb-12 sm:mb-24">
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent/15 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
             >
-              <Briefcase className="w-3.5 h-3.5" />
+              <Briefcase className="w-3.5 h-3.5 shrink-0" />
               Work Experience
             </motion.div>
             
-            <h2 className="text-5xl md:text-6xl font-display font-black mb-6 tracking-tight">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 sm:mb-6 tracking-tight">
               Work & <span className="gradient-text">Experience</span>
             </h2>
             
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
+            <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
               My professional work history, coding projects, and daily development tasks.
             </p>
           </div>
 
           {/* 2-Column Grid Layout */}
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
             
             {/* LEFT COLUMN: Experience Timeline (7/12 Cols) */}
-            <div className="lg:col-span-7 space-y-12">
-              <h3 className="text-3xl font-display font-black text-left flex items-center gap-3">
-                <span className="w-1.5 h-7 bg-accent rounded-full shadow-glow-sm" />
+            <div className="lg:col-span-7 space-y-8 sm:space-y-12 min-w-0">
+              <h3 className="text-2xl sm:text-3xl font-display font-black text-left flex items-center gap-3">
+                <span className="w-1.5 h-6 sm:h-7 bg-accent rounded-full shadow-glow-sm" />
                 Work History
               </h3>
 
-              <div className="relative border-l border-white/10 pl-6 sm:pl-8 space-y-14 text-left">
+              <div className="relative border-l border-white/10 pl-5 sm:pl-8 space-y-10 sm:space-y-14 text-left">
                 {experiences.map((exp, index) => {
                   return (
                     <motion.div
@@ -286,7 +286,7 @@ const ExperienceSection = () => {
                       className="relative group"
                     >
                       {/* Interactive glowing vertical dots */}
-                      <span className="absolute -left-[31px] sm:-left-[39px] top-1.5 w-[11px] h-[11px] rounded-full bg-black border border-white/20 z-10 group-hover:scale-125 transition-transform">
+                      <span className="absolute -left-[26px] sm:-left-[39px] top-1.5 w-[11px] h-[11px] rounded-full bg-black border border-white/20 z-10 group-hover:scale-125 transition-transform">
                         <span className="absolute inset-0 rounded-full bg-accent scale-50 group-hover:scale-100 transition-all duration-300" />
                       </span>
 

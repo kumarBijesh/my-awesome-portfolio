@@ -146,21 +146,21 @@ const SkillsSection = () => {
     <section 
       id="skills" 
       ref={ref} 
-      className="py-32 relative overflow-hidden bg-background"
+      className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-background"
     >
       {/* Background Ambience */}
-      <div className="absolute top-1/3 left-0 w-[450px] h-[450px] bg-accent/5 rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/3 right-0 w-[450px] h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 left-0 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-accent/5 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute bottom-1/3 right-0 w-[300px] sm:w-[450px] h-[300px] sm:h-[450px] bg-primary/5 rounded-full blur-[130px] pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-6">
+      <div className="container mx-auto px-4 sm:px-6">
         <div className="max-w-6xl mx-auto">
           {/* Header */}
-          <div className="text-center mb-20">
+          <div className="text-center mb-12 sm:mb-20">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-xs font-semibold mb-4"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] sm:text-xs font-semibold mb-4"
             >
               <Lock className="w-3.5 h-3.5" />
               My Skills
@@ -170,7 +170,7 @@ const SkillsSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-6xl font-display font-black mb-6 tracking-tight"
+              className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 sm:mb-6 tracking-tight"
             >
               Technical <span className="gradient-text">Skills</span>
             </motion.h2>
@@ -179,7 +179,7 @@ const SkillsSection = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-muted-foreground text-lg max-w-2xl mx-auto"
+              className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto"
             >
               A clear breakdown of programming languages, frameworks, databases, and tools I work with.
             </motion.p>
@@ -190,7 +190,7 @@ const SkillsSection = () => {
             variants={containerVariants}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-8"
           >
             {skillCategories.map((category, index) => {
               const Icon = category.icon;
@@ -199,43 +199,43 @@ const SkillsSection = () => {
                   key={index}
                   variants={cardVariants}
                   whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                  className="group relative"
+                  className="group relative min-w-0"
                 >
                   {/* Subtle outer neon glow */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-accent/0 to-primary/0 group-hover:from-accent/5 group-hover:to-primary/5 rounded-[2rem] blur-xl transition-all duration-500 -z-10" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-accent/0 to-primary/0 group-hover:from-accent/5 group-hover:to-primary/5 rounded-3xl sm:rounded-[2rem] blur-xl transition-all duration-500 -z-10" />
 
-                  <div className="h-full bg-card/60 backdrop-blur-xl border border-border/80 group-hover:border-accent/40 rounded-[2rem] p-8 flex flex-col justify-between transition-all duration-500 shadow-soft text-left">
+                  <div className="h-full bg-card/60 backdrop-blur-xl border border-border/80 group-hover:border-accent/40 rounded-3xl sm:rounded-[2rem] p-5 sm:p-8 flex flex-col justify-between transition-all duration-500 shadow-soft text-left">
                     <div>
                       {/* Card Header */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div className={`p-4 rounded-2xl bg-gradient-to-br ${category.color.split(" ").slice(0,2).join(" ")} border ${category.color.split(" ")[2]} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
-                          <Icon className="w-6 h-6" />
+                      <div className="flex items-center justify-between mb-5 sm:mb-6">
+                        <div className={`p-3 sm:p-4 rounded-2xl bg-gradient-to-br ${category.color.split(" ").slice(0,2).join(" ")} border ${category.color.split(" ")[2]} flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-500`}>
+                          <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
                         </div>
                         <div className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
                           Tech Stack
                         </div>
                       </div>
 
-                      <h3 className="text-2xl font-display font-black mb-3 group-hover:text-accent transition-colors text-foreground">
+                      <h3 className="text-xl sm:text-2xl font-display font-black mb-2.5 sm:mb-3 group-hover:text-accent transition-colors text-foreground">
                         {category.title}
                       </h3>
                       
-                      <p className="text-muted-foreground text-sm leading-relaxed mb-6 font-sans">
+                      <p className="text-muted-foreground text-sm leading-relaxed mb-5 sm:mb-6 font-sans">
                         {category.description}
                       </p>
                     </div>
 
                     {/* Skill List */}
                     <div className="space-y-2 mt-auto">
-                      <div className="h-[1px] w-full bg-border/60 mb-4" />
-                      <div className="flex flex-wrap gap-2">
+                      <div className="h-[1px] w-full bg-border/60 mb-3.5 sm:mb-4" />
+                      <div className="flex flex-wrap gap-1.5 sm:gap-2">
                         {category.skills.map((skill, skillIdx) => (
                           <div 
                             key={skillIdx}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-primary/5 border border-border text-xs font-semibold text-foreground hover:text-accent hover:border-accent/40 transition-all duration-300"
+                            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl bg-primary/5 border border-border text-[11px] sm:text-xs font-semibold text-foreground hover:text-accent hover:border-accent/40 transition-all duration-300"
                           >
                             <CheckCircle2 className="w-3 h-3 text-accent shrink-0" />
-                            {skill}
+                            <span>{skill}</span>
                           </div>
                         ))}
                       </div>

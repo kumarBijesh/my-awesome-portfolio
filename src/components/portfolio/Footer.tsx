@@ -41,11 +41,11 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-black/60 backdrop-blur-md border-t border-white/5 py-12">
+    <footer className="relative bg-black/60 backdrop-blur-md border-t border-white/5 py-10 sm:py-12">
       {/* Visual top border reflection */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10">
         <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
           
           {/* Logo Section */}
@@ -97,7 +97,7 @@ const Footer = () => {
                   className="p-2.5 rounded-xl bg-primary/5 border border-border text-foreground/80 hover:text-accent hover:border-accent/40 transition-all duration-300"
                   aria-label={soc.label}
                 >
-                  <soc.icon className="w-4.5 h-4.5" />
+                  <soc.icon className="w-4 h-4" />
                 </a>
               ))}
             </div>
@@ -107,10 +107,10 @@ const Footer = () => {
               variant="outline"
               size="icon"
               onClick={scrollToTop}
-              className="rounded-full w-11 h-11 border-border bg-primary/5 hover:border-accent hover:text-accent transition-all duration-300 shadow-soft group"
+              className="rounded-full w-10 h-10 sm:w-11 sm:h-11 border-border bg-primary/5 hover:border-accent hover:text-accent transition-all duration-300 shadow-soft group"
               aria-label="Back to Top"
             >
-              <ArrowUp className="w-4.5 h-4.5 transition-transform group-hover:-translate-y-0.5" />
+              <ArrowUp className="w-4 h-4 transition-transform group-hover:-translate-y-0.5" />
             </Button>
           </div>
 

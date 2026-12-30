@@ -23,6 +23,12 @@ import {
   Maximize2
 } from "lucide-react";
 
+// Public Cloudinary delivery helper (uses only the public cloud name — never secrets!)
+const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "dytjyuyfw";
+
+const getCloudinaryVideoUrl = (publicId: string) =>
+  `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/video/upload/f_auto,q_auto/${publicId}.mp4`;
+
 interface ProjectCaseStudy {
   title: string;
   tagline: string;
@@ -66,7 +72,7 @@ const projects: ProjectCaseStudy[] = [
     liveLink: "https://modulive-seven.vercel.app/",
     liveText: "Live Website",
     thumbnail: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://player.vimeo.com/external/384745222.sd.mp4?s=503d5e23730e2f5db2c50e7b789178229bbfd2c3&profile_id=165&oauth2_token_id=57447761",
+    videoUrl: getCloudinaryVideoUrl("modulive"),
     duration: "0:55"
   },
   {
@@ -92,7 +98,7 @@ const projects: ProjectCaseStudy[] = [
     liveLink: "https://ijsrem.com/download/threatxray-a-dual-layered-approach-for-advanced-steganographic-and-metadata-based-threat-detection/",
     liveText: "Read Paper",
     thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://player.vimeo.com/external/409224424.sd.mp4?s=d0ea46bc289d0b67bf91e2b535d4f3b7d159a68c&profile_id=165&oauth2_token_id=57447761",
+    videoUrl: getCloudinaryVideoUrl("threatxray"),
     duration: "0:45"
   },
   {
@@ -118,7 +124,7 @@ const projects: ProjectCaseStudy[] = [
     liveLink: "https://musbresearch.com",
     liveText: "Live Website",
     thumbnail: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://player.vimeo.com/external/384745222.sd.mp4?s=503d5e23730e2f5db2c50e7b789178229bbfd2c3&profile_id=165&oauth2_token_id=57447761",
+    videoUrl: getCloudinaryVideoUrl("musb"),
     duration: "0:50"
   },
   {
@@ -142,7 +148,7 @@ const projects: ProjectCaseStudy[] = [
     icon: Globe,
     githubLink: "https://github.com/kumarBijesh/python---Projct",
     thumbnail: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://player.vimeo.com/external/371433846.sd.mp4?s=236da2f3c054ba2d5e857820a0684f8bb65793e2&profile_id=165&oauth2_token_id=57447761",
+    videoUrl: getCloudinaryVideoUrl("fake-news"),
     duration: "0:40"
   },
   {
@@ -166,7 +172,7 @@ const projects: ProjectCaseStudy[] = [
     icon: FileSearch,
     githubLink: "https://github.com/kumarBijesh/Recovery-System-Tool",
     thumbnail: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=800&q=80",
-    videoUrl: "https://player.vimeo.com/external/435674703.sd.mp4?s=7b1ca75661d9a2444de9d64a02c98031d279e8c3&profile_id=165&oauth2_token_id=57447761",
+    videoUrl: getCloudinaryVideoUrl("forensic-recovery"),
     duration: "0:35"
   }
 ];
@@ -189,22 +195,22 @@ const ProjectCardHeader = ({ project, onPlayClick }: { project: ProjectCaseStudy
 
   return (
     <div 
-      className="relative h-64 w-full bg-black/80 overflow-hidden group/header cursor-pointer select-none"
+      className="relative h-52 sm:h-64 w-full bg-black/80 overflow-hidden group/header cursor-pointer select-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={onPlayClick}
     >
       {/* Chrome Window Mockup header */}
-      <div className="absolute top-0 inset-x-0 h-8 bg-black/60 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-4 z-20">
-        <div className="flex gap-1.5 items-center">
+      <div className="absolute top-0 inset-x-0 h-8 bg-black/60 backdrop-blur-md border-b border-white/5 flex items-center justify-between px-3 sm:px-4 z-20">
+        <div className="flex gap-1.5 items-center shrink-0">
           <span className="w-2.5 h-2.5 rounded-full bg-[#FF5F56]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#FFBD2E]" />
           <span className="w-2.5 h-2.5 rounded-full bg-[#27C93F]" />
         </div>
-        <div className="text-[9px] text-muted-foreground/60 font-sans tracking-wide truncate max-w-[150px] font-bold">
+        <div className="text-[9px] text-muted-foreground/60 font-sans tracking-wide truncate max-w-[160px] sm:max-w-[200px] font-bold">
           {project.title.toLowerCase().replace(/ /g, "-")}.sh
         </div>
-        <div className="w-8" />
+        <div className="w-6 sm:w-8 shrink-0" />
       </div>
 
       {/* Static image thumbnail */}
@@ -220,12 +226,17 @@ const ProjectCardHeader = ({ project, onPlayClick }: { project: ProjectCaseStudy
       <video
         ref={videoRef}
         src={project.videoUrl}
+        poster={project.thumbnail}
         loop
         muted
         playsInline
+        preload="none"
         className={`absolute inset-0 pt-8 w-full h-full object-cover transition-opacity duration-500 pointer-events-none ${
           isHovered ? "opacity-90" : "opacity-0"
         }`}
+        onError={(e) => {
+          (e.currentTarget as HTMLVideoElement).style.display = "none";
+        }}
       />
 
       {/* Glowing play overlay */}
@@ -274,48 +285,48 @@ const ProjectsSection = () => {
     <section 
       id="projects" 
       ref={ref} 
-      className="py-32 relative overflow-hidden bg-muted/20 border-t border-white/5"
+      className="py-16 sm:py-24 lg:py-32 relative overflow-hidden bg-muted/20 border-t border-white/5"
     >
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background to-transparent pointer-events-none" />
       <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none" />
       
       {/* Large visual grid overlay */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-accent/3 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] sm:w-[900px] h-[500px] sm:h-[900px] bg-accent/3 rounded-full blur-[140px] pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-7xl">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-7xl">
         <div className="max-w-6xl mx-auto">
           
           {/* Section Header */}
-          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-6">
+          <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-12 sm:mb-20 gap-6">
             <div className="max-w-2xl text-center md:text-left">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
+                className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-[10px] font-black uppercase tracking-wider mb-4"
               >
                 <FolderGit2 className="w-3.5 h-3.5" />
                 Featured Projects
               </motion.div>
               
-              <h2 className="text-5xl md:text-6xl font-display font-black leading-tight tracking-tight">
+              <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black leading-tight tracking-tight">
                 Featured <span className="gradient-text">Projects</span>
               </h2>
               
-              <p className="text-muted-foreground text-lg mt-4 leading-relaxed font-sans font-medium">
+              <p className="text-muted-foreground text-base sm:text-lg mt-4 leading-relaxed font-sans font-medium">
                 A showcase of web applications, security tools, and software projects I have built.
               </p>
             </div>
             
             <div className="pb-1 hidden md:block">
-              <Badge variant="outline" className="border-accent/30 text-accent uppercase tracking-widest text-[9px] font-black px-4.5 py-2 bg-accent/5 rounded-full">
+              <Badge variant="outline" className="border-accent/30 text-accent uppercase tracking-widest text-[9px] font-black px-4 py-2 bg-accent/5 rounded-full">
                 {projects.length} Featured Projects
               </Badge>
             </div>
           </div>
 
           {/* Grid Layout */}
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-10">
             {projects.map((project, index) => {
               return (
                 <motion.div
@@ -323,9 +334,9 @@ const ProjectsSection = () => {
                   initial={{ opacity: 0, y: 40 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.7, delay: index * 0.15 }}
-                  className="h-full"
+                  className="h-full min-w-0"
                 >
-                  <Card className="group relative h-full flex flex-col justify-between overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 rounded-[2.5rem] p-0 shadow-soft hover:shadow-strong hover:border-accent/40 transition-all duration-500">
+                  <Card className="group relative h-full w-full min-w-0 flex flex-col justify-between overflow-hidden bg-card/60 backdrop-blur-xl border border-border/80 rounded-3xl sm:rounded-[2.5rem] p-0 shadow-soft hover:shadow-strong hover:border-accent/40 transition-all duration-500">
                     
                     {/* Upper Interactive Browser Frame Mockup */}
                     <ProjectCardHeader 
@@ -334,28 +345,28 @@ const ProjectsSection = () => {
                     />
 
                     {/* Content Details */}
-                    <div className="p-8 md:p-10 flex-1 flex flex-col justify-between space-y-8">
-                      <div className="space-y-6">
+                    <div className="p-5 sm:p-8 md:p-10 flex-1 flex flex-col justify-between space-y-6 sm:space-y-8 min-w-0">
+                      <div className="space-y-5 sm:space-y-6 min-w-0">
                         
                         {/* Title Block */}
-                        <div className="space-y-1.5 text-left">
-                          <h3 className="text-2xl font-display font-black leading-tight group-hover:text-accent transition-colors text-foreground">
+                        <div className="space-y-1.5 text-left min-w-0">
+                          <h3 className="text-xl sm:text-2xl font-display font-black leading-tight group-hover:text-accent transition-colors text-foreground break-words">
                             {project.title}
                           </h3>
-                          <p className="text-accent text-xs font-bold uppercase tracking-wider font-sans">
+                          <p className="text-accent text-[11px] sm:text-xs font-bold uppercase tracking-wider font-sans">
                             {project.tagline}
                           </p>
                         </div>
 
                         {/* Problem / Solution Block */}
-                        <div className="space-y-4 font-sans text-left">
+                        <div className="space-y-3.5 sm:space-y-4 font-sans text-left">
                           <div className="space-y-1">
                             <p className="text-[9px] uppercase tracking-widest text-muted-foreground font-black">Problem</p>
-                            <p className="text-sm font-medium text-foreground/80 leading-relaxed">{project.problem}</p>
+                            <p className="text-[13px] sm:text-sm font-medium text-foreground/80 leading-relaxed break-words">{project.problem}</p>
                           </div>
                           <div className="space-y-1">
                             <p className="text-[9px] uppercase tracking-widest text-accent font-black">Solution</p>
-                            <p className="text-sm font-semibold text-foreground leading-relaxed">{project.solution}</p>
+                            <p className="text-[13px] sm:text-sm font-semibold text-foreground leading-relaxed break-words">{project.solution}</p>
                           </div>
                         </div>
 
@@ -366,14 +377,14 @@ const ProjectsSection = () => {
                             {project.features.slice(0,3).map((feat, featIdx) => (
                               <div key={featIdx} className="flex items-start gap-2 text-xs font-semibold text-foreground/80 leading-normal font-sans">
                                 <CheckCircle className="w-3.5 h-3.5 text-accent shrink-0 mt-0.5" />
-                                <span>{feat}</span>
+                                <span className="break-words min-w-0">{feat}</span>
                               </div>
                             ))}
                           </div>
                         </div>
 
                         {/* Tech Tags */}
-                        <div className="flex flex-wrap gap-1.5 pt-2">
+                        <div className="flex flex-wrap gap-1.5 pt-1 sm:pt-2">
                           {project.tags.map((tag, tagIdx) => (
                             <Badge 
                               key={tagIdx} 
@@ -387,22 +398,22 @@ const ProjectsSection = () => {
                       </div>
 
                       {/* Lower Metrics & Impact Strip */}
-                      <div className="space-y-6">
-                        <div className="grid grid-cols-3 gap-2 py-3.5 px-4 rounded-2xl bg-primary/5 border border-border">
+                      <div className="space-y-4 sm:space-y-6">
+                        <div className="grid grid-cols-3 gap-1.5 sm:gap-2 py-3 px-2.5 sm:px-4 rounded-2xl bg-primary/5 border border-border">
                           {project.metrics.map((metric, metricIdx) => (
-                            <div key={metricIdx} className="text-center space-y-0.5">
-                              <div className="text-base font-display font-black text-accent">{metric.value}</div>
-                              <div className="text-[8px] uppercase tracking-wider text-muted-foreground font-bold leading-tight">{metric.label}</div>
+                            <div key={metricIdx} className="text-center space-y-0.5 min-w-0">
+                              <div className="text-sm sm:text-base font-display font-black text-accent truncate">{metric.value}</div>
+                              <div className="text-[7.5px] sm:text-[8px] uppercase tracking-wider text-muted-foreground font-bold leading-tight">{metric.label}</div>
                             </div>
                           ))}
                         </div>
 
                         {/* Control Buttons */}
-                        <div className="flex items-center gap-3">
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
                           <Button 
                             variant="outline" 
                             size="lg"
-                            className="flex-1 rounded-xl bg-transparent border-border hover:border-accent text-xs uppercase tracking-wider font-bold"
+                            className="w-full sm:flex-1 rounded-xl bg-transparent border-border hover:border-accent text-xs uppercase tracking-wider font-bold h-11"
                             asChild
                           >
                             <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
@@ -415,7 +426,7 @@ const ProjectsSection = () => {
                             <Button 
                               variant="gradient" 
                               size="lg"
-                              className="flex-1 rounded-xl font-bold text-xs uppercase tracking-wider"
+                              className="w-full sm:flex-1 rounded-xl font-bold text-xs uppercase tracking-wider h-11"
                               asChild
                             >
                               <a href={project.liveLink} target="_blank" rel="noopener noreferrer">
@@ -428,7 +439,7 @@ const ProjectsSection = () => {
                               variant="ghost" 
                               size="lg"
                               disabled
-                              className="flex-1 rounded-xl text-[10px] text-muted-foreground bg-primary/5 uppercase font-bold"
+                              className="w-full sm:flex-1 rounded-xl text-[10px] text-muted-foreground bg-primary/5 uppercase font-bold h-11"
                             >
                               Local Exec Only
                             </Button>
@@ -477,10 +488,12 @@ const ProjectsSection = () => {
                 <video
                   ref={modalVideoRef}
                   src={selectedProject.videoUrl}
+                  poster={selectedProject.thumbnail}
                   autoPlay
                   loop
                   muted={isModalMuted}
                   playsInline
+                  controls
                   className="w-full h-full object-cover"
                 />
                 
@@ -523,7 +536,7 @@ const ProjectsSection = () => {
                 <div className="flex flex-col gap-2">
                   <Button 
                     variant="gradient"
-                    className="w-full rounded-xl py-6.5 font-bold text-xs uppercase tracking-wider shadow-soft"
+                    className="w-full rounded-xl py-3 h-12 font-bold text-xs uppercase tracking-wider shadow-soft"
                     asChild
                   >
                     <a href={selectedProject.githubLink} target="_blank" rel="noopener noreferrer">
@@ -535,7 +548,7 @@ const ProjectsSection = () => {
                   {selectedProject.liveLink && (
                     <Button 
                       variant="outline"
-                      className="w-full rounded-xl py-6.5 font-bold text-xs uppercase tracking-wider border-white/10 hover:border-accent hover:text-accent bg-transparent"
+                      className="w-full rounded-xl py-3 h-12 font-bold text-xs uppercase tracking-wider border-white/10 hover:border-accent hover:text-accent bg-transparent"
                       asChild
                     >
                       <a href={selectedProject.liveLink} target="_blank" rel="noopener noreferrer">

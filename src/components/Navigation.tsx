@@ -48,6 +48,17 @@ const Navigation = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
     const element = document.querySelector(href);
@@ -62,13 +73,16 @@ const Navigation = () => {
         style={{ scaleX }}
       />
 
+      {/* Subtle top scrim so scrolled content never clashes awkwardly above the floating pill */}
+      <div className="fixed top-0 left-0 right-0 h-16 bg-gradient-to-b from-background via-background/80 to-transparent pointer-events-none z-40" />
+
       <motion.nav
         initial={{ y: -100, x: "-50%" }}
         animate={{ y: 0, x: "-50%" }}
-        className={`fixed top-6 left-1/2 z-50 transition-all duration-500 w-[95%] max-w-7xl ${scrolled ? "scale-95" : "scale-100"
+        className={`fixed top-3 sm:top-5 left-1/2 z-50 transition-all duration-500 w-[94%] sm:w-[95%] max-w-7xl ${scrolled ? "sm:scale-95" : "scale-100"
           }`}
       >
-        <div className="flex items-center justify-between bg-card/80 backdrop-blur-2xl border border-border/60 px-6 py-3 rounded-full shadow-soft">
+        <div className="flex items-center justify-between bg-card/90 backdrop-blur-2xl border border-border/60 px-4 sm:px-6 py-2.5 sm:py-3 rounded-full shadow-soft">
           {/* Logo Section */}
           <a
             href="#home"
@@ -150,14 +164,21 @@ const Navigation = () => {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="fixed inset-x-6 top-28 bottom-6 bg-background/80 backdrop-blur-2xl z-40 lg:hidden rounded-[2.5rem] shadow-2xl border border-white/10 overflow-hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="fixed inset-0 bg-background/95 backdrop-blur-2xl z-40 lg:hidden flex flex-col pt-20 pb-6 px-4 sm:px-6 overflow-y-auto"
           >
-            <div className="flex flex-col h-full p-8">
-              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-8">Navigation</p>
-              <div className="flex flex-col gap-4">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 16 }}
+              transition={{ duration: 0.25 }}
+              className="flex flex-col flex-1 bg-card/90 border border-border/60 rounded-[2rem] shadow-2xl p-6 sm:p-8"
+            >
+              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-muted-foreground mb-5">Navigation</p>
+              <div className="flex flex-col gap-1.5 sm:gap-2">
                 {navLinks.map((link) => (
                   <a
                     key={link.href}
@@ -166,9 +187,9 @@ const Navigation = () => {
                       e.preventDefault();
                       handleNavClick(link.href);
                     }}
-                    className={`text-3xl font-display font-bold py-2 transition-all duration-300 ${activeSection === link.href.substring(1)
-                      ? "text-accent translate-x-4"
-                      : "text-foreground/40 hover:text-foreground/80 translate-x-0"
+                    className={`text-2xl sm:text-3xl font-display font-bold py-2 px-3 rounded-xl transition-all duration-300 ${activeSection === link.href.substring(1)
+                      ? "text-accent bg-accent/10 translate-x-1"
+                      : "text-foreground/60 hover:text-foreground hover:bg-white/5 translate-x-0"
                       }`}
                   >
                     {link.label}
@@ -176,10 +197,25 @@ const Navigation = () => {
                 ))}
               </div>
 
-              <div className="mt-auto pt-10 border-t border-white/5 space-y-4">
-                <p className="text-xs text-muted-foreground">© 2026 BIJESH KUMAR</p>
+              <div className="mt-auto pt-6 border-t border-border/60 space-y-4">
+                <Button
+                  variant="gradient"
+                  size="lg"
+                  className="w-full rounded-full font-bold text-xs uppercase tracking-wider shadow-soft"
+                  asChild
+                >
+                  <a
+                    href="https://drive.google.com/file/d/1ameIuaRKl6OxEFYLhUrdqHMoe_aGey35/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setMobileMenuOpen(false)}
+                  >
+                    Download Resume
+                  </a>
+                </Button>
+                <p className="text-[11px] text-center text-muted-foreground">© 2026 BIJESH KUMAR</p>
               </div>
-            </div>
+            </motion.div>
           </motion.div>
         )}
       </AnimatePresence>

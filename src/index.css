@@ -10,6 +10,7 @@ All colors MUST be HSL.
   /* Ensure anchored sections are visible below the fixed navbar */
   html {
     scroll-padding-top: 5rem;
+    overflow-x: clip;
   }
 
   :root {
@@ -118,6 +119,7 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
     font-family: 'Outfit', 'Inter', sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: clip;
   }
   
   h1, h2, h3, h4, h5, h6 {

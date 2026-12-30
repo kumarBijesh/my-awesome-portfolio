@@ -57,16 +57,16 @@ const AboutSection = () => {
     <section
       id="about"
       ref={ref}
-      className="py-32 bg-muted/10 relative overflow-hidden border-t border-white/5"
+      className="py-16 sm:py-24 lg:py-32 bg-muted/10 relative overflow-hidden border-t border-white/5"
     >
       {/* Background glow points */}
-      <div className="absolute top-1/3 left-0 w-[400px] h-[400px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10" />
-      <div className="absolute bottom-1/3 right-0 w-[400px] h-[400px] bg-indigo-500/4 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-1/3 left-0 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-accent/4 rounded-full blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute bottom-1/3 right-0 w-[300px] sm:w-[400px] h-[300px] sm:h-[400px] bg-indigo-500/4 rounded-full blur-[130px] pointer-events-none -z-10" />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-7xl">
+      <div className="container mx-auto px-5 sm:px-6 relative z-10 w-full max-w-7xl">
         
         {/* Header */}
-        <div className="text-center mb-20">
+        <div className="text-center mb-12 sm:mb-20">
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -77,17 +77,17 @@ const AboutSection = () => {
             My Profile
           </motion.div>
           
-          <h2 className="text-5xl md:text-6xl font-display font-black mb-6 tracking-tight">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-display font-black mb-4 sm:mb-6 tracking-tight">
             About <span className="gradient-text">Me</span>
           </h2>
           
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
+          <p className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto leading-relaxed font-sans font-medium">
             Building fast websites, user-friendly web applications, and secure code.
           </p>
         </div>
 
         {/* Content Layout */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 sm:gap-12 lg:gap-16 items-start">
           
           {/* Left Column: Story Dossier (7 cols) */}
           <motion.div
@@ -137,7 +137,7 @@ const AboutSection = () => {
                 variant="gradient"
                 size="lg"
                 onClick={handleScrollToNext}
-                className="rounded-full px-8 py-6.5 font-bold text-xs uppercase tracking-wider group shadow-soft"
+                className="rounded-full px-8 h-12 font-bold text-xs uppercase tracking-wider group shadow-soft"
               >
                 <span>Explore My Work</span>
                 <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
@@ -146,7 +146,7 @@ const AboutSection = () => {
           </motion.div>
 
           {/* Right Column: Bento Stats Cards (5 cols) */}
-          <div className="lg:col-span-5 grid sm:grid-cols-2 gap-5 w-full">
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3 sm:gap-5 w-full">
             {stats.map((stat, index) => {
               const Icon = stat.icon;
               return (
@@ -156,23 +156,23 @@ const AboutSection = () => {
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
                   transition={{ duration: 0.6, delay: index * 0.15 }}
                 >
-                  <Card className="group relative overflow-hidden bg-card/60 backdrop-blur-md border border-border/80 p-6 rounded-[2rem] hover:border-accent/40 hover:scale-[1.02] transition-all duration-500 shadow-soft">
+                  <Card className="group relative overflow-hidden bg-card/60 backdrop-blur-md border border-border/80 p-4 sm:p-6 rounded-2xl sm:rounded-[2rem] hover:border-accent/40 hover:scale-[1.02] transition-all duration-500 shadow-soft h-full">
                     {/* Glow backdrop inside cards */}
                     <div className="absolute -right-8 -top-8 w-24 h-24 bg-accent/5 rounded-full blur-2xl group-hover:bg-accent/10 transition-colors" />
 
-                    <div className="flex flex-col h-full justify-between gap-6 text-left">
+                    <div className="flex flex-col h-full justify-between gap-3.5 sm:gap-6 text-left">
                       <div className="flex justify-between items-center">
-                        <div className={`w-10 h-10 rounded-xl border flex items-center justify-center ${stat.color} shadow-sm group-hover:scale-105 transition-transform`}>
-                          <Icon className="w-5 h-5" />
+                        <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl border flex items-center justify-center ${stat.color} shadow-sm group-hover:scale-105 transition-transform`}>
+                          <Icon className="w-4 h-4 sm:w-5 sm:h-5" />
                         </div>
                       </div>
                       
-                      <div className="space-y-1.5">
-                        <h4 className="text-4xl sm:text-5xl font-display font-black tracking-tight group-hover:text-accent transition-colors leading-none">
+                      <div className="space-y-1 sm:space-y-1.5">
+                        <h4 className="text-3xl sm:text-5xl font-display font-black tracking-tight group-hover:text-accent transition-colors leading-none">
                           {stat.value}
                         </h4>
-                        <p className="text-sm font-black text-foreground tracking-wide font-sans">{stat.label}</p>
-                        <p className="text-xs text-muted-foreground font-sans leading-relaxed font-medium">{stat.description}</p>
+                        <p className="text-xs sm:text-sm font-black text-foreground tracking-wide font-sans leading-tight">{stat.label}</p>
+                        <p className="text-[11px] sm:text-xs text-muted-foreground font-sans leading-snug sm:leading-relaxed font-medium">{stat.description}</p>
                       </div>
                     </div>
                   </Card>
